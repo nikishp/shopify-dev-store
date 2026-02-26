@@ -1,0 +1,63 @@
+<div
+  class="lookbook__item"
+  data-lookbook-item
+  role="group"
+  aria-labelledby="LookbookItemTitle-{{ section.id }}-{{ block.id }}"
+>
+  <div class="lookbook__item-media">
+    {% if product.featured_media %}
+      {{
+        product.featured_media
+        | image_url: width: 200
+        | image_tag:
+          loading: 'lazy',
+          alt: product.title
+      }}
+    {% else %}
+      {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg', 'aria-hidden="true"' }}
+    {% endif %}
+  </div>
+
+  <div class="lookbook__item-content">
+
+    <div class="lookbook__item-info">
+
+      <h3 class="product-vendor">
+        {{ product.vendor }}
+      </h3>
+
+      <div
+        class="price-block price--large"
+        data-lookbook-price
+        role="status"
+        aria-live="polite"
+      >
+        {%- render 'price',
+          product: product,
+          use_variant: true,
+          show_badges: false,
+          price_class: 'price--large'
+        -%}
+      </div>
+
+    </div>
+
+    <h4 id="LookbookItemTitle-{{ section.id }}-{{ block.id }}">
+      {{ product.title }}
+    </h4>
+
+    {% render 'product-variant-picker',
+      product: product,
+      block: block,
+      product_form_id: product_form_id,
+      update_url: false
+    %}
+
+    {%- render 'buy-buttons',
+      product: product,
+      product_form_id: product_form_id,
+      section_id: section.id
+    -%}
+
+  </div>
+</div>

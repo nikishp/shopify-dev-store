@@ -1,0 +1,184 @@
+=max($break)
+  @media only screen and (max-width: $break+px)
+    @content
+
+=min($break)
+  @media only screen and (min-width: $break+px)
+    @content
+
+$white: #fff
+$black: #000
+$red: tomato
+$grey: grey
+
+.lookbook
+  *
+    box-sizing: border-box
+
+.lookbook__main-content
+  display: flex
+  flex-direction: column
+  gap: 30px
+
+  h1, h2, .h1, .h2
+    margin-top: 0
+    color: inherit
+
+  .col
+    flex-grow: 1
+  
+  .col--media
+    position: relative
+    +min(768)
+      width: 50%
+      flex-shrink: 0
+
+  modal-opener
+    width: 100%
+    display: block
+    text-align: center
+
+    .link
+      &::before
+        content: ''
+        position: absolute
+        top: 0
+        left: 0
+        right: 0
+        bottom: 0
+
+      &:hover
+        text-decoration: none
+
+.lookbook__main-info
+  +min(768)
+    padding: 20px 0
+
+  +min(768)
+    width: 100%
+    max-width: 420px
+    margin: auto
+  
+.lookbook__main-media,
+.lookbook__item-media
+  font-size: 0
+  line-height: 0
+
+  img,svg
+    width: 100%
+    height: auto
+    display: block
+    object-fit: cover
+
+.popup 
+  position: fixed
+  top: 0
+  left: 0
+  right: 0
+  bottom: 0
+  z-index: 9
+  opacity: 0
+  visibility: hidden
+  background: rgba($black, 0.7)
+  transition: opacity .3s
+  &[open]
+    opacity: 1
+    visibility: visible
+
+.popup__holder 
+  height: 100%
+  overflow-y: auto
+  
+.popup__inner
+  min-height: 100%
+  display: flex
+  justify-content: center
+  align-items: center
+  padding: 15px
+  
+.popup__content
+  position: relative
+  max-width: 1200px
+  width: 100%
+  gap: 20px
+  padding: 15px
+  background: $white
+  +min(992)
+    display: grid
+    grid-template-columns: 1fr 1fr
+
+.popup__close
+  position: absolute
+  top: 5px
+  right: 5px
+  width: 30px
+  height: 30px
+  display: flex
+  align-items: center
+  justify-content: center
+  margin: 0
+  padding: 0
+  cursor: pointer
+  text-align: right
+  font-size: 0
+  line-height: 0
+  background: $white
+  border: 0
+  border-radius: 50%
+  box-shadow: 0 0 10px rgba($black, 0.3)
+  svg
+    width: 14px
+
+.lookbook__item
+  display: grid
+  grid-template-columns: 1fr
+  gap: 10px
+  padding: 20px 0
+  +min(480)
+    grid-template-columns: 150px 1fr
+
+
+  &+.lookbook__item
+    border-top: 2px solid rgba($grey, 0.3)
+
+  h4
+    margin: 0
+    margin-bottom: auto
+    padding-bottom: 10px
+    font-weight: normal
+
+.lookbook__item-content
+  display: flex
+  flex-direction: column
+
+  variant-selects
+    width: 100%
+    display: block
+    margin-bottom: 20px
+
+.price-block
+  color: $black
+  font-weight: 500
+  .badge
+    display: none
+
+  .price--on-sale
+    text-align: right
+    .price__sale
+      s
+        display: block
+        margin: 0
+        color: $red
+
+.lookbook__item-info
+  display: flex
+  gap: 10px
+
+  h3
+    flex-grow: 1
+    margin: 0
+
+
+
+
+//   
