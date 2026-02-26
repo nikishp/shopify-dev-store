@@ -242,6 +242,15 @@
         document.documentElement.classList.add('shopify-design-mode');
       }
     </script>
+
+    {% capture body_template %}
+      {{ content_for_layout }}
+    {% endcapture %}
+
+    {% if body_template contains 'lookbook' %}
+      {{ 'lookbook.css' | asset_url | stylesheet_tag }}
+    {% endif %}
+
   </head>
 
   <body class="gradient">

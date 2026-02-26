@@ -499,6 +499,9 @@ class ModalDialog extends HTMLElement {
     } else {
       this.addEventListener('click', (event) => {
         if (event.target === this) this.hide();
+        if (event.target.classList.contains('popup__inner')) {
+          this.hide();
+        }
       });
     }
   }
@@ -866,11 +869,19 @@ class VariantSelects extends HTMLElement {
   }
 
   updateVariantInput() {
-    const productForms = document.querySelectorAll(`#product-form-${this.dataset.section}, #product-form-installment-${this.dataset.section}`);
+    const blockContainer = this.closest('[data-block-id]');
+    const productFormId = blockContainer
+      ? `product-form-${this.dataset.section}-${blockContainer.dataset.blockId}`
+      : `product-form-${this.dataset.section}`;
+
+    const productForms = document.querySelectorAll(`#${productFormId}, #product-form-installment-${this.dataset.section}`);
+
     productForms.forEach((productForm) => {
       const input = productForm.querySelector('input[name="id"]');
-      input.value = this.currentVariant.id;
-      input.dispatchEvent(new Event('change', { bubbles: true }));
+      if (input) {
+        input.value = this.currentVariant.id;
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+      }
     });
   }
 
